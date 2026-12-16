@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hatoq"
+version = "0.1.0"
+description = "Schedule existing Gmail drafts using Google Apps Script"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "google-auth>=2.24",
+    "google-auth-oauthlib>=1.2",
+    "keyring>=24",
+    "oauthlib>=3.2",
+    "platformdirs>=4",
+    "requests>=2.31",
+    "tzlocal>=5",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+hatoq = "hatoq.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/hatoq/gas" = ["gas/*.gs", "gas/appsscript.json"]
+"share/hatoq/docs" = ["docs/setup.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/integration"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]
